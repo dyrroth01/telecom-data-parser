@@ -1,9 +1,39 @@
+# ---------------------------------------------------------------- project data
+# The feed, the reference files and the late batch stay out of the repo.
+data/
+
+# ---------------------------------------------------------- agent and runtime
 freebuff/
 .freebuff/
-data/
-console/web/node_modules/
-__pycache__/
-*.pyc
 .cloud-attachments/
+
+# ------------------------------------------------------------------- python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# --------------------------------------------------------------- node and bun
+console/web/node_modules/
+console/web/.bun/
+
+# ------------------------------------------------------- generated results
+# Large files that the pipeline writes again. The small answers, receipt and
+# benchmark stay tracked on purpose.
 output/processed.json
 output/readings.bin
+
+# ------------------------------------------------------------ editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --------------------------------------------------------------------- logs
+*.log
