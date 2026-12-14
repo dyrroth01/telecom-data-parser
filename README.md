@@ -1,3 +1,4 @@
+DGP1.eyJ2IjoxLCJyIjoiMjMyMTU3IiwibiI6Ik5pa2hpbCBTaGFybWEiLCJzIjoxNzk3MjI4NjI2NDA5LCJhIjp7ImExIjoiMjczLDM1NCIsImEyIjoiNjUsODU4LjAxIiwiYTMiOiIyMiIsImE0IjoiNDIuMDgiLCJhNSI6Ik1IMjMyNi0yLCBNSDQzOTMtMSwgTUg2MTUyLTIsIE1INzU1OS0zLCBNSDgzNDctMiwgTUg4NzI3LTMiLCJhNiI6IjY1LDg1OS4xMyIsImE3IjoiMTgifSwidCI6eyJhMSI6WzMzNzU3NzMsMzM3NTc3M10sImEyIjpbNTE1NDk1NSw1Mjc0ODE4XSwiYTMiOls1MTc5MTcyLDUzNjg4MzRdLCJhNCI6WzUxOTQ2OTQsNTE5NjgxNV0sImE1IjpbNTIyNzcwNiw1MjU1NDIyXSwiYTYiOls2NjQzNjc0LDY2NDUxNjVdLCJhNyI6WzY2NTMwOTYsNjY1NDIwNV19LCJjciI6NTU5Mzk4MiwiZyI6OTE1ODc2OX0.1kjh8i3
 NOC-1793 · receipt 730a1c8a3d · 18 unplanned of 26 incidents · 65,859.13 GB · 273,426 readings · generated 2026-12-14T08:32:20Z
 
 # Night Shift Handover — NOC-1793
@@ -154,14 +155,15 @@ This machine, Python 3.14.6, Windows 11, `python bench.py`:
 
 | workers | elapsed | rows/sec | clean readings | traffic GB | incidents |
 |---|---|---|---|---|---|
-| 1 | 3.39 s | 82,286 | 273,354 | 65,858.01 | 25 |
-| 4 | 3.49 s | 79,920 | 273,354 | 65,858.01 | 25 |
+| 1 | 3.37 s | 82,678 | 273,354 | 65,858.01 | 25 |
+| 4 | 3.51 s | 79,532 | 273,354 | 65,858.01 | 25 |
 
 The benchmark runs the feed only, so it shows the pre-patch numbers (25
 incidents at R5 = 3). The late batch is a separate 0.2 s step.
 
 Identical results for 1 and 4 workers: checked by a hash of the totals, all 480
-timelines, the incident list and the sleeping list. `bench.py` writes only
+timelines interval by interval (status, traffic, PRB, RRC and `avail_sec`), the
+incident list and the sleeping list. `bench.py` writes only
 `output/benchmark.json`, so it never overwrites the patched result.
 
 **4 workers are not faster here.** One process reads and parses 18 MB of CSV and

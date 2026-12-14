@@ -8,8 +8,8 @@
     {
       "workers": 1,
       "rows_read": 278732,
-      "elapsed_seconds": 3.387,
-      "rows_per_second": 82286.2,
+      "elapsed_seconds": 3.371,
+      "rows_per_second": 82677.7,
       "readings_clean": 273354,
       "traffic_gb": 65858.01,
       "incidents": 25,
@@ -18,8 +18,8 @@
     {
       "workers": 4,
       "rows_read": 278732,
-      "elapsed_seconds": 3.488,
-      "rows_per_second": 79919.5,
+      "elapsed_seconds": 3.505,
+      "rows_per_second": 79532.2,
       "readings_clean": 273354,
       "traffic_gb": 65858.01,
       "incidents": 25,
@@ -28,7 +28,7 @@
   ],
   "fingerprint_1_worker": {
     "answers_hash": "d8f140c73a81a840e9acf18ca9faf9c3cddd1b324a99c1fec1805caf61d559d2",
-    "timeline_hash": "9bdfdeebe8715283e593063a69edf55db75c456e3c67da1fc7c84699b3e311dc",
+    "timeline_hash": "eb1561120ebe99e952463dce61d4befc37df3e6390a7882309ecc444e07c63c0",
     "readings_clean": 273354,
     "traffic_gb": 65858.01,
     "prb_mean_pct": 42.08,
@@ -38,7 +38,7 @@
   },
   "fingerprint_4_workers": {
     "answers_hash": "d8f140c73a81a840e9acf18ca9faf9c3cddd1b324a99c1fec1805caf61d559d2",
-    "timeline_hash": "9bdfdeebe8715283e593063a69edf55db75c456e3c67da1fc7c84699b3e311dc",
+    "timeline_hash": "eb1561120ebe99e952463dce61d4befc37df3e6390a7882309ecc444e07c63c0",
     "readings_clean": 273354,
     "traffic_gb": 65858.01,
     "prb_mean_pct": 42.08,

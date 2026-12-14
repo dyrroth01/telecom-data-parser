@@ -30,9 +30,15 @@ def fingerprint(doc: dict) -> dict:
         "sleeping": [(s["cell_id"], s["start"], s["end"], s["intervals"])
                      for s in doc.get("sleeping", [])],
     }, sort_keys=True).encode()
-    timeline = hashlib.sha256(
-        "".join(c["status_code"] + "|" + str(sum(c["vol"])) for c in doc["cells"]).encode()
-    ).hexdigest()
+    # every interval of every cell, not just a per-cell sum: status, traffic,
+    # PRB, RRC and the raw avail_sec must match one by one
+    digest = hashlib.sha256()
+    for c in doc["cells"]:
+        digest.update(json.dumps(
+            [c["status_code"], c["vol"], c["prb"], c["rrc"], c["avail"]],
+            separators=(",", ":"),
+        ).encode())
+    timeline = digest.hexdigest()
     return {
         "answers_hash": hashlib.sha256(payload).hexdigest(),
         "timeline_hash": timeline,
