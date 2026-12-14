@@ -46,7 +46,7 @@ it needs Bun. An npm install in `console/web` also works.
 |---|---|---|
 | A1 | Clean readings | **273,426** |
 | A2 | Total traffic | **65,859.13 GB** |
-| A3 | Unplanned incidents | **18** (26 incidents in total, 8 planned) |
+| A3 | Unplanned incidents | **22** (30 incidents in total, 8 planned) |
 | A4 | Mean PRB utilisation | **42.08 %** |
 | A5 | Sleeping cells | **6**: MH2326-2, MH4393-1, MH6152-2, MH7559-3, MH8347-2, MH8727-3 |
 | A6 | Total traffic after the change | **65,859.13 GB** |
