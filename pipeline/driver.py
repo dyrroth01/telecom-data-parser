@@ -158,6 +158,7 @@ def run_pipeline(num_workers=1, kpi_path=config.KPI_CSV, cells_path=config.CELLS
             "vol": tl["vol"],
             "prb": tl["prb"],
             "rrc": list(tl["rrc"]),
+            "avail": list(tl["avail"]),
             "total_gb": round(sum(tl["vol"]) / config.BYTES_PER_GB, 3),
             "down_intervals": tl["status"].count("D"),
             "missing_intervals": tl["status"].count("M"),

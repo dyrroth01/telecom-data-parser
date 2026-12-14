@@ -86,6 +86,7 @@ def timeline(doc):
             "vol_gb": [round(v / gb, 4) for v in c["vol"]],
             "prb": c["prb"],
             "rrc": c.get("rrc"),
+            "avail": c.get("avail"),
             "total_gb": c["total_gb"],
             "down_intervals": c["down_intervals"],
             "missing_intervals": c["missing_intervals"],

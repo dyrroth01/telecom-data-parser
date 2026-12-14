@@ -379,7 +379,10 @@ export default function Timeline({ data }) {
       timestamp: slotToUtc(startMs, intervalMs, point.col),
       intervals: b - a + 1,
       duration: (b - a + 1) * feed.interval_minutes,
-      avail: blank ? dash : code === "D" ? 0 : 300,
+      // the real number from the winning row, not just 0 or 300
+      avail: blank
+        ? dash
+        : `${cell.avail?.[point.col] ?? (code === "D" ? 0 : 300)}s`,
       traffic: blank ? dash : gb(cell.vol_gb?.[point.col] ?? 0),
       prb: blank || cell.prb?.[point.col] == null ? dash : `${cell.prb[point.col].toFixed(1)} %`,
       rrc: blank || !cell.rrc ? dash : cell.rrc[point.col],
@@ -518,7 +521,7 @@ export default function Timeline({ data }) {
             intervals)
           </div>
           <div className="row">
-            Metrics: Avail: <b>{detail.avail}s</b> | Traffic:{" "}
+            Metrics: Avail: <b>{detail.avail}</b> | Traffic:{" "}
             <b>{detail.traffic}</b> | PRB: <b>{detail.prb}</b> | RRC:{" "}
             <b>{detail.rrc}</b>
           </div>

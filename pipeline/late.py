@@ -134,6 +134,9 @@ def apply_late(doc: dict, late_path=config.LATE_CSV,
         rrc_row = cell.get("rrc")
         if rrc_row is not None:              # keep the inspector's RRC in step
             rrc_row[idx] = rrc
+        avail_row = cell.get("avail")
+        if avail_row is not None:            # and the exact avail_sec too
+            avail_row[idx] = avail
         dirty.add(cid)
         applied += 1
 

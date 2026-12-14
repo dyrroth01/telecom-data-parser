@@ -1,8 +1,8 @@
 {
   "handover_ref": "NOC-1793",
   "receipt_id": "730a1c8a3d",
-  "generated_at": "2026-12-14T08:17:47Z",
-  "line": "NOC-1793 \u00b7 receipt 730a1c8a3d \u00b7 18 unplanned of 26 incidents \u00b7 65,859.13 GB \u00b7 273,426 readings \u00b7 generated 2026-12-14T08:17:47Z",
+  "generated_at": "2026-12-14T08:32:20Z",
+  "line": "NOC-1793 \u00b7 receipt 730a1c8a3d \u00b7 18 unplanned of 26 incidents \u00b7 65,859.13 GB \u00b7 273,426 readings \u00b7 generated 2026-12-14T08:32:20Z",
   "values": {
     "handover_ref": "NOC-1793",
     "A1": 273426,

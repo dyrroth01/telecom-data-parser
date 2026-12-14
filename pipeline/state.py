@@ -53,9 +53,12 @@ class WorkerState:
         # both to redo R1 and R3 without reading the feed again.
         self.seq = [array("I", bytes(4 * n_intervals)) for _ in self.cell_ids]
         self.counter = [array("Q", bytes(8 * n_intervals)) for _ in self.cell_ids]
-        # rrc_conn of the winning row; the console inspector shows it. An
-        # interval with no row keeps 0, and its status is M or X anyway.
+        # rrc_conn and raw avail_sec of the winning row; the console inspector
+        # shows both. An interval with no row keeps 0, and its status is M or X.
+        # avail_sec is kept as reported: a partial value (131, 228, ...) is an
+        # up interval under R4, but the exact number still matters on review.
         self.rrc = [array("I", bytes(4 * n_intervals)) for _ in self.cell_ids]
+        self.avail = [array("I", bytes(4 * n_intervals)) for _ in self.cell_ids]
         self.last_counter = [None] * len(self.cell_ids)
 
         # pending dedupe buffer: ts -> {cell_pos: (ingest_seq, dl, prb, avail)}
@@ -136,6 +139,7 @@ class WorkerState:
             self.volume[pos][idx] = 0 if prev is None else (dl - prev if dl >= prev else dl)
             self.last_counter[pos] = dl
             self.status[pos][idx] = ord(DOWN if avail == 0 else UP)
+            self.avail[pos][idx] = avail
             if rrc is not None:
                 self.rrc[pos][idx] = rrc
             if prb is not None:
@@ -153,6 +157,7 @@ class WorkerState:
                 "vol": self.volume[pos],
                 "prb": self.prb[pos],
                 "rrc": self.rrc[pos],
+                "avail": self.avail[pos],
                 "seq": self.seq[pos],
                 "counter": self.counter[pos],
             }
