@@ -1,3 +1,9 @@
 freebuff/
 .freebuff/
 data/
+console/web/node_modules/
+__pycache__/
+*.pyc
+.cloud-attachments/
+output/processed.json
+output/readings.bin

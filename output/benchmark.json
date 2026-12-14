@@ -1,0 +1,49 @@
+{
+  "handover_ref": "NOC-1793",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "batch_rows": 400,
+  "identical_results": true,
+  "runs": [
+    {
+      "workers": 1,
+      "rows_read": 278732,
+      "elapsed_seconds": 3.387,
+      "rows_per_second": 82286.2,
+      "readings_clean": 273354,
+      "traffic_gb": 65858.01,
+      "incidents": 25,
+      "sleeping_cells": 6
+    },
+    {
+      "workers": 4,
+      "rows_read": 278732,
+      "elapsed_seconds": 3.488,
+      "rows_per_second": 79919.5,
+      "readings_clean": 273354,
+      "traffic_gb": 65858.01,
+      "incidents": 25,
+      "sleeping_cells": 6
+    }
+  ],
+  "fingerprint_1_worker": {
+    "answers_hash": "d8f140c73a81a840e9acf18ca9faf9c3cddd1b324a99c1fec1805caf61d559d2",
+    "timeline_hash": "9bdfdeebe8715283e593063a69edf55db75c456e3c67da1fc7c84699b3e311dc",
+    "readings_clean": 273354,
+    "traffic_gb": 65858.01,
+    "prb_mean_pct": 42.08,
+    "incidents_total": 25,
+    "incidents_unplanned": 17,
+    "sleeping_cells": 6
+  },
+  "fingerprint_4_workers": {
+    "answers_hash": "d8f140c73a81a840e9acf18ca9faf9c3cddd1b324a99c1fec1805caf61d559d2",
+    "timeline_hash": "9bdfdeebe8715283e593063a69edf55db75c456e3c67da1fc7c84699b3e311dc",
+    "readings_clean": 273354,
+    "traffic_gb": 65858.01,
+    "prb_mean_pct": 42.08,
+    "incidents_total": 25,
+    "incidents_unplanned": 17,
+    "sleeping_cells": 6
+  }
+}

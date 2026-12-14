@@ -1,0 +1,15 @@
+{
+  "name": "night-shift-handover-console",
+  "private": true,
+  "version": "1.0.0",
+  "description": "React frontend for the Night Shift Handover console",
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/main.jsx --outfile ../static/app.js --minify --define process.env.NODE_ENV='\"production\"' && cp index.html ../static/index.html && cp src/style.css ../static/style.css",
+    "watch": "bun build src/main.jsx --outfile ../static/app.js --watch --define process.env.NODE_ENV='\"production\"'"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
